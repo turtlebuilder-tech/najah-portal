@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NAJAH — 9th Batch Private Student Portal</title>
+    <meta name="description" content="NAJAH - Ninthiens Asset to Jubilant Activities Helm. Private Admin-Controlled 9th Batch Student Portal." />
+    <meta property="og:title" content="NAJAH — 9th Batch Private Student Portal" />
+    <meta property="og:description" content="NAJAH - Ninthiens Asset to Jubilant Activities Helm. Private Admin-Controlled 9th Batch Student Portal." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      window.addEventListener(
+        'error',
+        function (event) {
+          var src = (event && event.filename) || '';
+          var stk = (event && event.error && event.error.stack) || '';
+          if (src.indexOf('chrome-extension://') === 0 || String(stk).indexOf('chrome-extension://') !== -1) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        },
+        true
+      );
+      window.addEventListener(
+        'unhandledrejection',
+        function (event) {
+          var reason = event && event.reason;
+          var stk = (reason && reason.stack) || String(reason || '');
+          if (String(stk).indexOf('chrome-extension://') !== -1) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        },
+        true
+      );
+      try {
+        if (localStorage.getItem('najah_portal_v2_dark_mode') === 'true') {
+          document.documentElement.classList.add('dark', 'dark-mode-blue');
+          document.documentElement.classList.remove('light-mode-blue');
+          document.documentElement.setAttribute('data-theme', 'darkblue');
+        } else {
+          document.documentElement.classList.remove('dark', 'dark-mode-blue');
+          document.documentElement.classList.add('light-mode-blue');
+          document.documentElement.setAttribute('data-theme', 'lightblue');
+        }
+      } catch (_) {}
+    </script>
+    <meta name="theme-color" content="#086a7e" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="NAJAH" />
+    <meta property="og:image" content="/assets/aistudio/ea530d51-1895-4d3e-be8a-92be72c00c0b_0a4a96d3.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-teal-600 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
